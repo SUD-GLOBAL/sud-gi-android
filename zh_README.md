@@ -4,29 +4,29 @@
 
 #### 下载 [SUDGI](https://github.com/SUD-GLOBAL/sud-gi-android/releases)
 
-##### SDK: Android-SUDGI-v3.1.0.zip
+##### SDK: Android-SUDGI-v3.2.0.zip
 
-解压 ZIP 包，将其中的 `SUDGI-v3.1.0.aar`、`SUDCoreKit-v3.1.0.aar` 和 `SUD-report-v3.1.0.aar` 拷贝到项目中，并依赖这些 AAR。同一公共库只需引入一次。
+解压 ZIP 包，将其中的 `SUDGI-v3.2.0.aar`、`SUDCoreKit-v3.2.0.aar` 和 `SUD-report-v3.2.0.aar` 拷贝到项目中，并依赖这些 AAR。同一公共库只需引入一次。
 
 可选扩展按业务需要添加：
 
 | 功能 | AAR 文件 | 所在产物目录 |
 | --- | --- | --- |
-| 游戏运行时 MP3 编码 | `SUDGI-shine-v3.1.0.aar` | `Android-SUDGI-shine-v3.1.0` |
-| SUD 广告源 | `SUDM-adapter-sudad-v3.1.0.aar` 和 `SUDAD-v3.1.0.aar` | `Android-SUDM-core-v3.1.0` |
-| AdMob 广告源 | `SUDM-adapter-admob-v3.1.0.aar` | `Android-SUDM-core-v3.1.0` |
-| Carty 广告源 | `SUDM-adapter-carty-v3.1.0.aar` | `Android-SUDM-core-v3.1.0` |
-| TopOn 广告源 | `SUDM-adapter-topon-v3.1.0.aar` | `Android-SUDM-core-v3.1.0` |
-| MAX 广告源 | `SUDM-adapter-max-v3.1.0.aar` | `Android-SUDM-core-v3.1.0` |
-| Taku 广告源 | `SUDM-adapter-taku-v3.1.0.aar` | `Android-SUDM-core-v3.1.0` |
+| 游戏运行时 MP3 编码 | `SUDGI-shine-v3.2.0.aar` | `Android-SUDGI-shine-v3.2.0` |
+| SUD 广告源 | `SUDM-adapter-sudad-v3.2.0.aar` 和 `SUDAD-v3.2.0.aar` | `Android-SUDM-core-v3.2.0` |
+| AdMob 广告源 | `SUDM-adapter-admob-v3.2.0.aar` | `Android-SUDM-core-v3.2.0` |
+| Carty 广告源 | `SUDM-adapter-carty-v3.2.0.aar` | `Android-SUDM-core-v3.2.0` |
+| TopOn 广告源 | `SUDM-adapter-topon-v3.2.0.aar` | `Android-SUDM-core-v3.2.0` |
+| MAX 广告源 | `SUDM-adapter-max-v3.2.0.aar` | `Android-SUDM-core-v3.2.0` |
+| Taku 广告源 | `SUDM-adapter-taku-v3.2.0.aar` | `Android-SUDM-core-v3.2.0` |
 
 手动集成广告 Adapter 时，还需添加同版本的 `SUDM-core`、`SUDCoreKit`、`SUD-report`，并根据对应 Maven POM 和广告源接入说明补齐第三方 SDK 及依赖；仅复制 Adapter AAR 不会自动引入其依赖。
 
 ### 2. 通过Maven集成SUDGI SDK
 
-以下示例使用 Gradle Groovy DSL（`build.gradle`），SUD 库版本统一为 `3.1.0`。
+以下示例使用 Gradle Groovy DSL（`build.gradle`），SUD 库版本统一为 `3.2.0`。
 
-版本 `3.1.0` 通过 SUD OSS Maven 仓库提供，无需账号或 Token，依赖坐标保持不变。在根目录 `build.gradle` 中添加以下配置，使用 `exclusiveContent` 将 `global.sud.gi` 统一从 OSS 解析：
+在根目录 `build.gradle` 中添加 SUD OSS Maven 仓库，使用 `exclusiveContent` 将 `global.sud.gi` 统一从 OSS 解析。下载无需账号或 Token。
 
 ```groovy
 allprojects {
@@ -50,23 +50,23 @@ allprojects {
 ```groovy
 dependencies {
     // SUDGI 与 SUDGI-static 二选一；上架 Google Play 时替换为 SUDGI-static
-    api "global.sud.gi:SUDGI:3.1.0"
-    // api "global.sud.gi:SUDGI-static:3.1.0"
+    api "global.sud.gi:SUDGI:3.2.0"
+    // api "global.sud.gi:SUDGI-static:3.2.0"
 
     // 可选：为游戏运行时提供 MP3 编码能力
-    // implementation "global.sud.gi:SUDGI-shine:3.1.0"
+    // implementation "global.sud.gi:SUDGI-shine:3.2.0"
 }
 ```
 
 需要接入广告时，在上述 `dependencies` 中按实际业务选择至少一个广告源，无需全部引入：
 
 ```groovy
-implementation "global.sud.gi:SUDM-adapter-sudad:3.1.0"
-implementation "global.sud.gi:SUDM-adapter-admob:3.1.0"
-implementation "global.sud.gi:SUDM-adapter-carty:3.1.0"
-implementation "global.sud.gi:SUDM-adapter-topon:3.1.0"
-implementation "global.sud.gi:SUDM-adapter-max:3.1.0"
-implementation "global.sud.gi:SUDM-adapter-taku:3.1.0"
+implementation "global.sud.gi:SUDM-adapter-sudad:3.2.0"
+implementation "global.sud.gi:SUDM-adapter-admob:3.2.0"
+implementation "global.sud.gi:SUDM-adapter-carty:3.2.0"
+implementation "global.sud.gi:SUDM-adapter-topon:3.2.0"
+implementation "global.sud.gi:SUDM-adapter-max:3.2.0"
+implementation "global.sud.gi:SUDM-adapter-taku:3.2.0"
 ```
 
 同一个 APK 中 TopOn 与 Taku 二选一，不要同时引入。SUD 广告 Adapter 会自动引入同版本的 `SUDAD`。

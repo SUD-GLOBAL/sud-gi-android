@@ -6,29 +6,29 @@
 
 #### Download [SUDGI](https://github.com/SUD-GLOBAL/sud-gi-android/releases)
 
-##### SDK: Android-SUDGI-v3.1.0.zip
+##### SDK: Android-SUDGI-v3.2.0.zip
 
-Extract the ZIP archive, copy `SUDGI-v3.1.0.aar`, `SUDCoreKit-v3.1.0.aar`, and `SUD-report-v3.1.0.aar` into your project, and add them as dependencies. Include each shared library only once.
+Extract the ZIP archive, copy `SUDGI-v3.2.0.aar`, `SUDCoreKit-v3.2.0.aar`, and `SUD-report-v3.2.0.aar` into your project, and add them as dependencies. Include each shared library only once.
 
 Add optional extensions as needed:
 
 | Feature | AAR File | Artifact Directory |
 | --- | --- | --- |
-| MP3 encoding for the game runtime | `SUDGI-shine-v3.1.0.aar` | `Android-SUDGI-shine-v3.1.0` |
-| SUD ad source | `SUDM-adapter-sudad-v3.1.0.aar` and `SUDAD-v3.1.0.aar` | `Android-SUDM-core-v3.1.0` |
-| AdMob ad source | `SUDM-adapter-admob-v3.1.0.aar` | `Android-SUDM-core-v3.1.0` |
-| Carty ad source | `SUDM-adapter-carty-v3.1.0.aar` | `Android-SUDM-core-v3.1.0` |
-| TopOn ad source | `SUDM-adapter-topon-v3.1.0.aar` | `Android-SUDM-core-v3.1.0` |
-| MAX ad source | `SUDM-adapter-max-v3.1.0.aar` | `Android-SUDM-core-v3.1.0` |
-| Taku ad source | `SUDM-adapter-taku-v3.1.0.aar` | `Android-SUDM-core-v3.1.0` |
+| MP3 encoding for the game runtime | `SUDGI-shine-v3.2.0.aar` | `Android-SUDGI-shine-v3.2.0` |
+| SUD ad source | `SUDM-adapter-sudad-v3.2.0.aar` and `SUDAD-v3.2.0.aar` | `Android-SUDM-core-v3.2.0` |
+| AdMob ad source | `SUDM-adapter-admob-v3.2.0.aar` | `Android-SUDM-core-v3.2.0` |
+| Carty ad source | `SUDM-adapter-carty-v3.2.0.aar` | `Android-SUDM-core-v3.2.0` |
+| TopOn ad source | `SUDM-adapter-topon-v3.2.0.aar` | `Android-SUDM-core-v3.2.0` |
+| MAX ad source | `SUDM-adapter-max-v3.2.0.aar` | `Android-SUDM-core-v3.2.0` |
+| Taku ad source | `SUDM-adapter-taku-v3.2.0.aar` | `Android-SUDM-core-v3.2.0` |
 
 When integrating an ad adapter manually, also add `SUDM-core`, `SUDCoreKit`, and `SUD-report` of the same version, along with the third-party SDKs and dependencies specified in the corresponding Maven POM and ad source integration guide. Copying the adapter AAR alone does not automatically include its dependencies.
 
 ### 2. Integrating the SUDGI SDK via Maven
 
-The following example uses the Gradle Groovy DSL (`build.gradle`). All SUD libraries use version `3.1.0`.
+The following example uses the Gradle Groovy DSL (`build.gradle`). All SUD libraries use version `3.2.0`.
 
-Version `3.1.0` is available from the SUD OSS Maven repository. Add the following to your root `build.gradle`. No account or Token is required; artifact coordinates remain unchanged. `exclusiveContent` resolves all `global.sud.gi` libraries from OSS.
+Add the SUD OSS Maven repository to your root `build.gradle`. Use `exclusiveContent` to resolve all `global.sud.gi` dependencies from OSS. No account or token is required.
 
 ```groovy
 allprojects {
@@ -52,23 +52,23 @@ Then add the SDK dependency to your app module:
 ```groovy
 dependencies {
     // Choose either SUDGI or SUDGI-static; use SUDGI-static when publishing on Google Play
-    api "global.sud.gi:SUDGI:3.1.0"
-    // api "global.sud.gi:SUDGI-static:3.1.0"
+    api "global.sud.gi:SUDGI:3.2.0"
+    // api "global.sud.gi:SUDGI-static:3.2.0"
 
     // Optional: provide MP3 encoding for the game runtime
-    // implementation "global.sud.gi:SUDGI-shine:3.1.0"
+    // implementation "global.sud.gi:SUDGI-shine:3.2.0"
 }
 ```
 
 To integrate ads, add at least one of the following ad sources to the `dependencies` block above, according to your requirements. You do not need to include all of them:
 
 ```groovy
-implementation "global.sud.gi:SUDM-adapter-sudad:3.1.0"
-implementation "global.sud.gi:SUDM-adapter-admob:3.1.0"
-implementation "global.sud.gi:SUDM-adapter-carty:3.1.0"
-implementation "global.sud.gi:SUDM-adapter-topon:3.1.0"
-implementation "global.sud.gi:SUDM-adapter-max:3.1.0"
-implementation "global.sud.gi:SUDM-adapter-taku:3.1.0"
+implementation "global.sud.gi:SUDM-adapter-sudad:3.2.0"
+implementation "global.sud.gi:SUDM-adapter-admob:3.2.0"
+implementation "global.sud.gi:SUDM-adapter-carty:3.2.0"
+implementation "global.sud.gi:SUDM-adapter-topon:3.2.0"
+implementation "global.sud.gi:SUDM-adapter-max:3.2.0"
+implementation "global.sud.gi:SUDM-adapter-taku:3.2.0"
 ```
 
 Choose either TopOn or Taku for a single APK; do not include both. The SUD adapter automatically includes `SUDAD` of the same version.
