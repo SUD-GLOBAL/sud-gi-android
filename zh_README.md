@@ -26,14 +26,14 @@
 
 以下示例使用 Gradle Groovy DSL（`build.gradle`），SUD 库版本统一为 `3.2.0`。
 
-在根目录 `build.gradle` 中添加 SUD OSS Maven 仓库，使用 `exclusiveContent` 将 `global.sud.gi` 统一从 OSS 解析。下载无需账号或 Token。
+在根目录 `build.gradle` 中添加 SUD Nexus Maven 仓库，使用 `exclusiveContent` 将 `global.sud.gi` 统一从 Nexus 解析。下载无需账号或 Token。
 
 ```groovy
 allprojects {
     repositories {
         exclusiveContent {
             forRepository {
-                maven { url 'https://resource.sud.tech/sdk/maven/' }
+                maven { url 'https://nexus.sud.center/repository/maven-public/' }
             }
             filter { includeGroup 'global.sud.gi' }
         }
@@ -78,7 +78,7 @@ Maven 会根据 POM 自动引入依赖：`SUDGI` / `SUDGI-static` 依赖同版�
 ## 包体增量说明
 
 > [!NOTE]
-> 以下数据来自 3.1.0 产物，AAR 文件大小与 So 解压后大小分别统计，不等于最终 APK 包体增量。单位按 1 MB = 1,000,000 字节、1 KB = 1,000 字节计算。
+> 以下数据来自 3.2.0 产物，AAR 文件大小与 So 解压后大小分别统计，不等于最终 APK 包体增量。单位按 1 MB = 1,000,000 字节、1 KB = 1,000 字节计算。
 
 - 实际 APK 体积增量会受到依赖库、构建配置、代码混淆、资源压缩、So 压缩方式、ABI 配置以及 APK/AAB 打包方式等因素影响。
 - 下表中的 AAR 文件大小包含该 AAR 自带的全部 ABI，不包含 Maven 传递依赖。
@@ -89,15 +89,15 @@ Maven 会根据 POM 自动引入依赖：`SUDGI` / `SUDGI-static` 依赖同版�
 
 | 依赖产物 | AAR 自身是否包含 So | AAR 文件大小 | 说明 |
 | --- | :---: | ---: | --- |
-| `SUDGI` | 否 | 约 **1.70 MB** | 不含公共库等传递依赖 |
-| `SUDGI-static` | 是 | 约 **35.30 MB** | 包含四种 ABI 架构的 So 文件，不含公共库等传递依赖 |
+| `SUDGI` | 否 | 约 **1.72 MB** | 不含公共库等传递依赖 |
+| `SUDGI-static` | 是 | 约 **37.23 MB** | 包含四种 ABI 架构的 So 文件，不含公共库等传递依赖 |
 | `SUDGI-shine` | 是 | 约 **83.3 KB** | 可选 MP3 编码扩展，包含四种 ABI 架构的 So 文件 |
-| `SUDM-adapter-sudad` | 否 | 约 **15.4 KB** | SUD 适配层，不含 SUDM-core、SUDAD 和公共库 |
+| `SUDM-adapter-sudad` | 否 | 约 **27.1 KB** | SUD 适配层，不含 SUDM-core、SUDAD 和公共库 |
 | `SUDM-adapter-admob` | 否 | 约 **92.2 KB** | AdMob 适配层，不含 SUDM-core 和第三方广告 SDK |
 | `SUDM-adapter-carty` | 否 | 约 **48.7 KB** | Carty 适配层，不含 SUDM-core 和第三方广告 SDK |
 | `SUDM-adapter-topon` | 否 | 约 **58.4 KB** | TopOn 适配层，不含 SUDM-core 和第三方广告 SDK |
-| `SUDM-adapter-max` | 否 | 约 **57.7 KB** | MAX 适配层，不含 SUDM-core 和第三方广告 SDK |
-| `SUDM-adapter-taku` | 否 | 约 **60.3 KB** | Taku 适配层，不含 SUDM-core 和第三方广告 SDK |
+| `SUDM-adapter-max` | 否 | 约 **57.9 KB** | MAX 适配层，不含 SUDM-core 和第三方广告 SDK |
+| `SUDM-adapter-taku` | 否 | 约 **60.8 KB** | Taku 适配层，不含 SUDM-core 和第三方广告 SDK |
 
 ### 各 ABI So 体积参考
 
@@ -105,14 +105,14 @@ Maven 会根据 POM 自动引入依赖：`SUDGI` / `SUDGI-static` 依赖同版�
 
 | 依赖产物 | arm64-v8a | armeabi-v7a | x86 | x86_64 |
 | --- | ---: | ---: | ---: | ---: |
-| `SUDGI-static` | 约 24.41 MB | 约 15.25 MB | 约 22.58 MB | 约 22.89 MB |
+| `SUDGI-static` | 约 25.39 MB | 约 16.04 MB | 约 23.60 MB | 约 23.89 MB |
 | `SUDGI-shine` | 约 39.4 KB | 约 31.6 KB | 约 36.9 KB | 约 39.0 KB |
 
 ---
 
 ## 系统版本要求
 
-下表为 3.1.0 各 AAR 自身 Manifest 声明的最低版本。实际项目的 `minSdk` 需满足所有已选模块及其传递依赖的要求；与 `SUDGI` / `SUDGI-static` 一起集成时，最低至少为 Android 8.0 (API 26)。
+下表为 3.2.0 各 AAR 自身 Manifest 声明的最低版本。实际项目的 `minSdk` 需满足所有已选模块及其传递依赖的要求；与 `SUDGI` / `SUDGI-static` 一起集成时，最低至少为 Android 8.0 (API 26)。
 
 | 依赖产物 | AAR 声明的最低 Android 版本 |
 | --- | ---: |

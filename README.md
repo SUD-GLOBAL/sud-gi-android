@@ -28,14 +28,14 @@ When integrating an ad adapter manually, also add `SUDM-core`, `SUDCoreKit`, and
 
 The following example uses the Gradle Groovy DSL (`build.gradle`). All SUD libraries use version `3.2.0`.
 
-Add the SUD OSS Maven repository to your root `build.gradle`. Use `exclusiveContent` to resolve all `global.sud.gi` dependencies from OSS. No account or token is required.
+Add the SUD Nexus Maven repository to your root `build.gradle`. Use `exclusiveContent` to resolve all `global.sud.gi` dependencies from Nexus. No account or token is required.
 
 ```groovy
 allprojects {
     repositories {
         exclusiveContent {
             forRepository {
-                maven { url 'https://resource.sud.tech/sdk/maven/' }
+                maven { url 'https://nexus.sud.center/repository/maven-public/' }
             }
             filter { includeGroup 'global.sud.gi' }
         }
@@ -80,7 +80,7 @@ Maven automatically includes dependencies based on the POM: `SUDGI` / `SUDGI-sta
 ## App Size Impact
 
 > [!NOTE]
-> The figures below are based on version 3.1.0 artifacts. AAR file sizes and uncompressed native shared library (.so) sizes are measured separately and do not represent the final increase in APK size. Units are calculated as 1 MB = 1,000,000 bytes and 1 KB = 1,000 bytes.
+> The figures below are based on version 3.2.0 artifacts. AAR file sizes and uncompressed native shared library (.so) sizes are measured separately and do not represent the final increase in APK size. Units are calculated as 1 MB = 1,000,000 bytes and 1 KB = 1,000 bytes.
 
 - The actual increase in APK size depends on libraries, build configuration, code obfuscation, resource shrinking, native library compression, ABI configuration, and APK/AAB packaging, among other factors.
 - The AAR file sizes below include all ABIs bundled in each AAR, but exclude Maven transitive dependencies.
@@ -91,15 +91,15 @@ Maven automatically includes dependencies based on the POM: `SUDGI` / `SUDGI-sta
 
 | Artifact | Contains Native Shared Libraries | AAR File Size | Notes |
 | --- | :---: | ---: | --- |
-| `SUDGI` | No | Approx. **1.70 MB** | Excludes transitive dependencies such as shared libraries |
-| `SUDGI-static` | Yes | Approx. **35.30 MB** | Includes native libraries for four ABIs; excludes transitive dependencies such as shared libraries |
+| `SUDGI` | No | Approx. **1.72 MB** | Excludes transitive dependencies such as shared libraries |
+| `SUDGI-static` | Yes | Approx. **37.23 MB** | Includes native libraries for four ABIs; excludes transitive dependencies such as shared libraries |
 | `SUDGI-shine` | Yes | Approx. **83.3 KB** | Optional MP3 encoding extension; includes native libraries for four ABIs |
-| `SUDM-adapter-sudad` | No | Approx. **15.4 KB** | SUD adapter; excludes SUDM-core, SUDAD, and shared libraries |
+| `SUDM-adapter-sudad` | No | Approx. **27.1 KB** | SUD adapter; excludes SUDM-core, SUDAD, and shared libraries |
 | `SUDM-adapter-admob` | No | Approx. **92.2 KB** | AdMob adapter; excludes SUDM-core and third-party ad SDKs |
 | `SUDM-adapter-carty` | No | Approx. **48.7 KB** | Carty adapter; excludes SUDM-core and third-party ad SDKs |
 | `SUDM-adapter-topon` | No | Approx. **58.4 KB** | TopOn adapter; excludes SUDM-core and third-party ad SDKs |
-| `SUDM-adapter-max` | No | Approx. **57.7 KB** | MAX adapter; excludes SUDM-core and third-party ad SDKs |
-| `SUDM-adapter-taku` | No | Approx. **60.3 KB** | Taku adapter; excludes SUDM-core and third-party ad SDKs |
+| `SUDM-adapter-max` | No | Approx. **57.9 KB** | MAX adapter; excludes SUDM-core and third-party ad SDKs |
+| `SUDM-adapter-taku` | No | Approx. **60.8 KB** | Taku adapter; excludes SUDM-core and third-party ad SDKs |
 
 ### Native Library Sizes by ABI
 
@@ -107,14 +107,14 @@ The following figures show the total uncompressed size of all native shared libr
 
 | Artifact | arm64-v8a | armeabi-v7a | x86 | x86_64 |
 | --- | ---: | ---: | ---: | ---: |
-| `SUDGI-static` | Approx. 24.41 MB | Approx. 15.25 MB | Approx. 22.58 MB | Approx. 22.89 MB |
+| `SUDGI-static` | Approx. 25.39 MB | Approx. 16.04 MB | Approx. 23.60 MB | Approx. 23.89 MB |
 | `SUDGI-shine` | Approx. 39.4 KB | Approx. 31.6 KB | Approx. 36.9 KB | Approx. 39.0 KB |
 
 ---
 
 ## Android Version Requirements
 
-The table below lists the minimum Android version declared in each version 3.1.0 AAR's own manifest. Your project's `minSdk` must satisfy the requirements of all selected modules and their transitive dependencies. When integrating with `SUDGI` / `SUDGI-static`, the minimum is at least Android 8.0 (API 26).
+The table below lists the minimum Android version declared in each version 3.2.0 AAR's own manifest. Your project's `minSdk` must satisfy the requirements of all selected modules and their transitive dependencies. When integrating with `SUDGI` / `SUDGI-static`, the minimum is at least Android 8.0 (API 26).
 
 | Artifact | Minimum Android Version Declared by the AAR |
 | --- | ---: |
