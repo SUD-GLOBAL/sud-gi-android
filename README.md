@@ -6,27 +6,27 @@
 
 #### Download [SUDGI](https://github.com/SUD-GLOBAL/sud-gi-android/releases)
 
-##### SDK: Android-SUDGI-v3.2.0.zip
+##### SDK: Android-SUDGI-v3.3.0.zip
 
-Extract the ZIP archive, copy `SUDGI-v3.2.0.aar`, `SUDCoreKit-v3.2.0.aar`, and `SUD-report-v3.2.0.aar` into your project, and add them as dependencies. Include each shared library only once.
+Extract the ZIP archive, copy `SUDGI-v3.3.0.aar`, `SUDCoreKit-v3.3.0.aar`, and `SUD-report-v3.3.0.aar` into your project, and add them as dependencies. Include each shared library only once.
 
 Add optional extensions as needed:
 
 | Feature | AAR File | Artifact Directory |
 | --- | --- | --- |
-| MP3 encoding for the game runtime | `SUDGI-shine-v3.2.0.aar` | `Android-SUDGI-shine-v3.2.0` |
-| SUD ad source | `SUDM-adapter-sudad-v3.2.0.aar` and `SUDAD-v3.2.0.aar` | `Android-SUDM-core-v3.2.0` |
-| AdMob ad source | `SUDM-adapter-admob-v3.2.0.aar` | `Android-SUDM-core-v3.2.0` |
-| Carty ad source | `SUDM-adapter-carty-v3.2.0.aar` | `Android-SUDM-core-v3.2.0` |
-| TopOn ad source | `SUDM-adapter-topon-v3.2.0.aar` | `Android-SUDM-core-v3.2.0` |
-| MAX ad source | `SUDM-adapter-max-v3.2.0.aar` | `Android-SUDM-core-v3.2.0` |
-| Taku ad source | `SUDM-adapter-taku-v3.2.0.aar` | `Android-SUDM-core-v3.2.0` |
+| MP3 encoding for the game runtime | `SUDGI-shine-v3.3.0.aar` | `Android-SUDGI-shine-v3.3.0` |
+| SUD ad source | `SUDM-adapter-sudad-v3.3.0.aar` and `SUDAD-v3.3.0.aar` | `Android-SUDM-core-v3.3.0` |
+| AdMob ad source | `SUDM-adapter-admob-v3.3.0.aar` | `Android-SUDM-core-v3.3.0` |
+| Carty ad source | `SUDM-adapter-carty-v3.3.0.aar` | `Android-SUDM-core-v3.3.0` |
+| TopOn ad source | `SUDM-adapter-topon-v3.3.0.aar` | `Android-SUDM-core-v3.3.0` |
+| MAX ad source | `SUDM-adapter-max-v3.3.0.aar` | `Android-SUDM-core-v3.3.0` |
+| Taku ad source | `SUDM-adapter-taku-v3.3.0.aar` | `Android-SUDM-core-v3.3.0` |
 
 When integrating an ad adapter manually, also add `SUDM-core`, `SUDCoreKit`, and `SUD-report` of the same version, along with the third-party SDKs and dependencies specified in the corresponding Maven POM and ad source integration guide. Copying the adapter AAR alone does not automatically include its dependencies.
 
 ### 2. Integrating the SUDGI SDK via Maven
 
-The following example uses the Gradle Groovy DSL (`build.gradle`). All SUD libraries use version `3.2.0`.
+The following example uses the Gradle Groovy DSL (`build.gradle`). All SUD libraries use version `3.3.0`.
 
 Add the SUD Nexus Maven repository to your root `build.gradle`. Use `exclusiveContent` to resolve all `global.sud.gi` dependencies from Nexus. No account or token is required.
 
@@ -52,23 +52,23 @@ Then add the SDK dependency to your app module:
 ```groovy
 dependencies {
     // Choose either SUDGI or SUDGI-static; use SUDGI-static when publishing on Google Play
-    api "global.sud.gi:SUDGI:3.2.0"
-    // api "global.sud.gi:SUDGI-static:3.2.0"
+    api "global.sud.gi:SUDGI:3.3.0"
+    // api "global.sud.gi:SUDGI-static:3.3.0"
 
     // Optional: provide MP3 encoding for the game runtime
-    // implementation "global.sud.gi:SUDGI-shine:3.2.0"
+    // implementation "global.sud.gi:SUDGI-shine:3.3.0"
 }
 ```
 
 To integrate ads, add at least one of the following ad sources to the `dependencies` block above, according to your requirements. You do not need to include all of them:
 
 ```groovy
-implementation "global.sud.gi:SUDM-adapter-sudad:3.2.0"
-implementation "global.sud.gi:SUDM-adapter-admob:3.2.0"
-implementation "global.sud.gi:SUDM-adapter-carty:3.2.0"
-implementation "global.sud.gi:SUDM-adapter-topon:3.2.0"
-implementation "global.sud.gi:SUDM-adapter-max:3.2.0"
-implementation "global.sud.gi:SUDM-adapter-taku:3.2.0"
+implementation "global.sud.gi:SUDM-adapter-sudad:3.3.0"
+implementation "global.sud.gi:SUDM-adapter-admob:3.3.0"
+implementation "global.sud.gi:SUDM-adapter-carty:3.3.0"
+implementation "global.sud.gi:SUDM-adapter-topon:3.3.0"
+implementation "global.sud.gi:SUDM-adapter-max:3.3.0"
+implementation "global.sud.gi:SUDM-adapter-taku:3.3.0"
 ```
 
 Choose either TopOn or Taku for a single APK; do not include both. The SUD adapter automatically includes `SUDAD` of the same version.
@@ -80,7 +80,7 @@ Maven automatically includes dependencies based on the POM: `SUDGI` / `SUDGI-sta
 ## App Size Impact
 
 > [!NOTE]
-> The figures below are based on version 3.2.0 artifacts. AAR file sizes and uncompressed native shared library (.so) sizes are measured separately and do not represent the final increase in APK size. Units are calculated as 1 MB = 1,000,000 bytes and 1 KB = 1,000 bytes.
+> The figures below are based on version 3.3.0 artifacts. AAR file sizes and uncompressed native shared library (.so) sizes are measured separately and do not represent the final increase in APK size. Units are calculated as 1 MB = 1,000,000 bytes and 1 KB = 1,000 bytes.
 
 - The actual increase in APK size depends on libraries, build configuration, code obfuscation, resource shrinking, native library compression, ABI configuration, and APK/AAB packaging, among other factors.
 - The AAR file sizes below include all ABIs bundled in each AAR, but exclude Maven transitive dependencies.
@@ -91,14 +91,14 @@ Maven automatically includes dependencies based on the POM: `SUDGI` / `SUDGI-sta
 
 | Artifact | Contains Native Shared Libraries | AAR File Size | Notes |
 | --- | :---: | ---: | --- |
-| `SUDGI` | No | Approx. **1.72 MB** | Excludes transitive dependencies such as shared libraries |
-| `SUDGI-static` | Yes | Approx. **37.23 MB** | Includes native libraries for four ABIs; excludes transitive dependencies such as shared libraries |
+| `SUDGI` | No | Approx. **1.79 MB** | Excludes transitive dependencies such as shared libraries |
+| `SUDGI-static` | Yes | Approx. **37.91 MB** | Includes native libraries for four ABIs; excludes transitive dependencies such as shared libraries |
 | `SUDGI-shine` | Yes | Approx. **83.3 KB** | Optional MP3 encoding extension; includes native libraries for four ABIs |
-| `SUDM-adapter-sudad` | No | Approx. **27.1 KB** | SUD adapter; excludes SUDM-core, SUDAD, and shared libraries |
+| `SUDM-adapter-sudad` | No | Approx. **27.7 KB** | SUD adapter; excludes SUDM-core, SUDAD, and shared libraries |
 | `SUDM-adapter-admob` | No | Approx. **92.2 KB** | AdMob adapter; excludes SUDM-core and third-party ad SDKs |
-| `SUDM-adapter-carty` | No | Approx. **48.7 KB** | Carty adapter; excludes SUDM-core and third-party ad SDKs |
+| `SUDM-adapter-carty` | No | Approx. **49.0 KB** | Carty adapter; excludes SUDM-core and third-party ad SDKs |
 | `SUDM-adapter-topon` | No | Approx. **58.4 KB** | TopOn adapter; excludes SUDM-core and third-party ad SDKs |
-| `SUDM-adapter-max` | No | Approx. **57.9 KB** | MAX adapter; excludes SUDM-core and third-party ad SDKs |
+| `SUDM-adapter-max` | No | Approx. **57.8 KB** | MAX adapter; excludes SUDM-core and third-party ad SDKs |
 | `SUDM-adapter-taku` | No | Approx. **60.8 KB** | Taku adapter; excludes SUDM-core and third-party ad SDKs |
 
 ### Native Library Sizes by ABI
@@ -107,14 +107,14 @@ The following figures show the total uncompressed size of all native shared libr
 
 | Artifact | arm64-v8a | armeabi-v7a | x86 | x86_64 |
 | --- | ---: | ---: | ---: | ---: |
-| `SUDGI-static` | Approx. 25.39 MB | Approx. 16.04 MB | Approx. 23.60 MB | Approx. 23.89 MB |
+| `SUDGI-static` | Approx. 25.64 MB | Approx. 16.26 MB | Approx. 23.87 MB | Approx. 24.13 MB |
 | `SUDGI-shine` | Approx. 39.4 KB | Approx. 31.6 KB | Approx. 36.9 KB | Approx. 39.0 KB |
 
 ---
 
 ## Android Version Requirements
 
-The table below lists the minimum Android version declared in each version 3.2.0 AAR's own manifest. Your project's `minSdk` must satisfy the requirements of all selected modules and their transitive dependencies. When integrating with `SUDGI` / `SUDGI-static`, the minimum is at least Android 8.0 (API 26).
+The table below lists the minimum Android version declared in each version 3.3.0 AAR's own manifest. Your project's `minSdk` must satisfy the requirements of all selected modules and their transitive dependencies. When integrating with `SUDGI` / `SUDGI-static`, the minimum is at least Android 8.0 (API 26).
 
 | Artifact | Minimum Android Version Declared by the AAR |
 | --- | ---: |
@@ -133,4 +133,3 @@ The table below lists the minimum Android version declared in each version 3.2.0
 ## Integration Demo
 
 [QuickStart](https://github.com/SudTechnology/Hello-SUD-OpenPaaS-Android)
-
